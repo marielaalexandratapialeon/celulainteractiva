@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Célula Interactiva 3D</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #ffffff;
+    }
+    model-viewer {
+      width: 100%;
+      height: 100%;
+    }
+    .Hotspot {
+      background: #4A90D9;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .Hotspot:hover, .Hotspot.activo {
+      background: #F5A623;
+      transform: scale(1.2);
+    }
+    .HotspotAnnotation {
+      display: none;
+      background: #ffffff;
+      border-left: 4px solid #F5A623;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      color: #333333;
+      font-size: 13px;
+      left: 28px;
+      padding: 10px 14px;
+      position: absolute;
+      top: -12px;
+      width: 200px;
+      text-align: left;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .HotspotAnnotation strong {
+      display: block;
+      color: #4A90D9;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .Hotspot.activo .HotspotAnnotation {
+      display: block;
+    }
+    #ar-button {
+      background-color: #4A90D9;
+      color: white;
+      border-radius: 20px;
+      border: none;
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <model-viewer 
+    src="https://marielaalexandratapialeon.github.io/celulainteractiva/celula_animal.glb" 
+    ar 
+    ar-modes="webxr scene-viewer quick-look" 
+    camera-controls 
+    tone-mapping="neutral" 
+    shadow-intensity="1">
+
+    <button class="Hotspot" slot="hotspot-1" data-position="0.3623475736998464m 1.4657665653149303m -1.0822813350405944m" data-normal="0.14153080299720214m 0.9676699867006691m -0.2087674032067608m" onclick="toggleInfo(this)">
+      <div class="HotspotAnnotation">
+        <strong>Núcleo</strong>
+        Centro de control que contiene el ADN y dirige las actividades celulares.
+      </div>
+    </button>
+
+    <button class="Hotspot" slot="hotspot-2" data-position="-0.6167312463571009m 0.7460450144655331m -0.9899999758429409m" data-normal="-0.0056104591364040425m 0.9999839604088101m 0.0007756760857551446m" onclick="toggleInfo(this)">
+      <div class="HotspotAnnotation">
+        <strong>Citoplasma</strong>
+        Líquido gelatinoso que llena el interior de la célula y donde se encuentran suspendidos los orgánulos.
+      </div>
+    </button>
+
+    <button class="Hotspot" slot="hotspot-3" data-position="0.41011807243653386m 1.1086689743821503m -0.8213987716499261m" data-normal="0.31559175509842474m 0.5140452105483775m 0.797595991480756m" onclick="toggleInfo(this)">
+      <div class="HotspotAnnotation">
+        <strong>Nucléolo</strong>
+        Pequeña región dentro del núcleo encargada de producir ribosomas.
+      </div>
+    </button>
+
+    <button slot="ar-button" id="ar-button">
+      Ver en tu espacio (AR)
+    </button>
+  </model-viewer>
+
+  <script>
+    function toggleInfo(boton) {
+      document.querySelectorAll('.Hotspot').forEach(b => {
+        if (b !== boton) b.classList.remove('activo');
+      });
+      boton.classList.toggle('activo');
+    }
+  </script>
+
+</body>
+</html>
